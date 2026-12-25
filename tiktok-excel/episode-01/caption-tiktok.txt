@@ -1,0 +1,10 @@
+Rumus SUM sudah benar, tapi total stok tetap salah? Cek kolom Qty kamu. Kalau ada "10 pcs" diketik dalam satu sel, Excel membacanya sebagai teks dan tidak ikut dijumlah.
+
+Cara merapikannya:
+1. Pisahkan satuan ke kolom sendiri
+2. Isi kolom Qty dengan angka saja
+3. Klik data, tekan Ctrl + T, lalu Enter
+
+Simpan dulu, lalu coba di file stok kamu.
+
+#belajarexcel #tutorialexcel #admingudang #excelpemula #warehouse
