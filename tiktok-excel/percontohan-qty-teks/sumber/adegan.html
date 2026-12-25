@@ -1,0 +1,83 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><style>
+@font-face{font-family:B;font-weight:500;src:url(font/barlow-latin-500-normal.woff2)}
+@font-face{font-family:B;font-weight:700;src:url(font/barlow-latin-700-normal.woff2)}
+@font-face{font-family:C;src:url(font/barlow-condensed-latin-800-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#E2C79C;font-family:B;color:#1F2A24;position:relative}
+body>*{position:absolute}
+#tape{left:0;right:0;top:0;height:120px;background:#107C41}
+#ep{left:60px;top:160px;font:40px C;color:#0B5A2F;letter-spacing:1px}
+#title{left:60px;top:205px;width:960px;font:104px/1 C}
+#win{left:50px;top:350px;width:980px;height:750px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 14px 0 #C4A472}
+#bar{height:70px;background:#107C41;color:#fff;font-weight:700;font-size:32px;line-height:70px;padding-left:28px}
+#fx{height:74px;border-bottom:2px solid #CFD6D1;display:flex;align-items:center;font-size:34px}
+#fx b{width:130px;text-align:center;border-right:2px solid #CFD6D1;font-weight:500}#fx i{width:70px;text-align:center;color:#6b756f}
+#grid{position:absolute;left:0;top:144px;width:980px;height:606px}
+.c{position:absolute;border-right:2px solid #DDE3DF;border-bottom:2px solid #DDE3DF;font-size:40px;line-height:72px;padding:0 18px;white-space:nowrap;overflow:hidden}
+.h{background:#EEF2EF;color:#55605A;text-align:center;font-size:30px;padding:0}
+#sel{position:absolute;border:6px solid #107C41}
+.tag{position:absolute;background:#C62828;color:#fff;font:38px/54px C;padding:0 16px;border-radius:8px}
+#badge{left:778px;top:1016px;background:#1F2A24;color:#fff;font:46px/68px C;padding:0 18px;border-radius:14px}
+#keys{left:0;width:1080px;top:925px;text-align:center}
+.k{display:inline-block;background:#fff;border:4px solid #1F2A24;border-bottom-width:14px;border-radius:18px;font:64px/100px C;padding:0 34px;margin:0 10px}
+#dlg{left:260px;top:510px;width:560px;background:#F7F8F7;border:3px solid #6b756f;border-radius:12px;padding:26px;font-size:32px;line-height:54px;box-shadow:0 12px 30px #0005}
+#dlg p{background:#fff;border:2px solid #9aa59e;padding:0 14px}#dlg u{float:right;text-decoration:none;background:#107C41;color:#fff;padding:0 40px;border-radius:6px;margin-top:14px}
+#cap{left:50px;width:900px;top:1135px;height:170px;font:76px/84px C;display:flex;align-items:center}
+#who{left:50px;top:1330px;display:flex;align-items:center;gap:28px}
+#av{width:210px;height:210px;border-radius:50%;background:#107C41;border:10px solid #fff;overflow:hidden}
+#who div div{font:56px/60px C}#who span{font-size:34px;font-weight:500}
+#card{left:50px;top:350px;width:980px;height:764px;border-radius:18px;background:#0B5A2F;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 70px;font:136px/1.02 C}
+#card small{display:block;font:500 46px/1.35 B;margin-top:30px;color:#DDEFE3}
+</style><body><div id="tape"></div><div id="ep">EXCEL DARI NOL · EPISODE 1</div><div id="title"></div>
+<div id="win"><div id="bar">Stok Gudang.xlsx</div><div id="fx"><b></b><i>fx</i><span></span></div><div id="grid"></div></div>
+<div id="badge"></div><div id="dlg">Create Table<br><small>Where is the data for your table?</small><p>=$A$1:$C$5</p>☑ My table has headers<br><u>OK</u></div>
+<div id="keys"></div><div id="card"></div><div id="cap"></div>
+<div id="who"><div id="av"><svg viewBox="0 0 200 200"><path d="M60 78a40 40 0 0 1 80 0z" fill="#F2B233"/><rect x="50" y="76" width="100" height="10" rx="5" fill="#F2B233"/><path d="M64 86h72v16a36 36 0 0 1-72 0z" fill="#fff"/><path d="M28 200c0-40 32-54 72-54s72 14 72 54z" fill="#fff"/></svg></div><div><div>ADMIN GUDANG</div><span>Belajar Excel dari kerja harian</span></div></div>
+<script>
+const $=s=>document.querySelector(s),show=(e,o,y=0,s=1)=>{e=$(e);e.style.opacity=o;e.style.transform=`translateY(${y}px) scale(${s})`};
+const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-(1-cl(x))**3,inn=(t,a,d=.3)=>eo((t-a)/d);
+const caps=[[0,"Total stok kamu salah,"],[1.76,"padahal rumusnya sudah benar?"],[3.5,"Ini penyebabnya."],[4.88,"Halo, saya admin gudang."],[6.7,"Di sini saya berbagi Excel"],[8.16,"dari pekerjaan sehari-hari."],[9.9,"Lihat data ini."],[11.04,"Ada empat barang,"],[12.26,"tapi totalnya cuma 55."],[14.24,"Harusnya 80."],[15.76,"Masalahnya di sini."],[17.28,"10 pcs dan 15 pcs"],[19.28,"diketik bareng satuannya."],[21.04,"Excel membacanya sebagai teks,"],[23.04,"jadi tidak ikut dijumlah."],[24.56,"Solusinya, pisahkan satuan"],[26.4,"ke kolom sendiri."],[27.6,"Kolom Qty isi angka saja."],[29.76,"Nah, totalnya langsung benar."],[31.6,"80!"],[32.64,"Terakhir, klik datanya,"],[34.4,"tekan Ctrl + T, lalu Enter."],[36.56,"Data kamu jadi tabel yang rapi"],[38.32,"dan gampang difilter."],[39.76,"Ingat, satu kolom,"],[41.24,"satu jenis data."],[42.4,"Template Excel gudangnya"],[43.44,"sedang saya siapkan,"],[44.64,"nanti ada di link bio."],[46.28,"Follow dulu, biar tidak"],[47.28,"ketinggalan episode dua."]];
+const X=[0,80,470,720],W=[80,390,250,260],H=74;
+const typ=(s,t,a,d)=>s.slice(0,Math.ceil(s.length*cl((t-a)/d)));
+function render(t){
+ const b2=t>=28.5,b4=t>=29.1,tbl=t>=36.2,tot=b4?80:b2?65:55;
+ $('#title').textContent=t<15.7?'Total stok salah?':t<24.5?'Angka jadi teks':t<32.6?'Pisahkan satuan':t<39.7?'Jadikan tabel':t<42.4?'Ingat ini':'Lanjut belajar';
+ let g='',cell=(c,r,v,st='',k='')=>g+=`<div class="c ${k}" style="left:${X[c]}px;top:${r*H}px;width:${W[c]}px;height:${H}px;${st}">${v}</div>`;
+ ['','A','B','C'].forEach((v,c)=>cell(c,0,v,'','h'));
+ const sat=['Satuan','pcs','pcs','pcs','pcs'],nm=['Barang','Kardus besar','Lakban','Bubble wrap','Label'],q=['Qty',b2?'10':'10 pcs','25',b4?'15':'15 pcs','30'];
+ for(let r=1;r<=7;r++){cell(0,r,r,'','h');for(let c=1;c<4;c++){let v='',st='';
+  if(r<=5){v=c==1?nm[r-1]:c==2?q[r-1]:typ(sat[r-1],t,25.9+(r-1)*.28,.25);
+   if(r==1)st='font-weight:700;';
+   if(c==2&&r>1&&!v.includes('pcs'))st+='text-align:right;';
+   if(tbl){if(r==1){st+='background:#107C41;color:#fff;';v+=`<span style="position:absolute;right:10px;top:16px;width:40px;height:40px;line-height:38px;text-align:center;font-size:22px;background:${t>38.5?'#F2B233':'#fff'};color:#1F2A24;border-radius:5px">▼</span>`}else if(r%2==0)st+='background:#DDEFE3;'}
+   if(c==2&&v.includes('pcs')&&t>=(r==2?17.28:18.32)&&t<28.5+(r==4?.6:0))st+='background:#FFD9D6;color:#B71C1C;font-weight:700;'}
+  if(r==7&&c==1){v='TOTAL';st='font-weight:700;'}
+  if(r==7&&c==2){v=tot;st=`text-align:right;font-weight:700;color:${tot==80?'#0B5A2F':'#C62828'};background:${tot==80?'#DDEFE3':'#FFD9D6'};`}
+  cell(c,r,v,st)}}
+ // sel
+ let s=[2,7,'B7','=SUM(B2:B5)'];
+ if(t>=17.28&&t<18.32)s=[2,2,'B2','10 pcs'];else if(t>=18.32&&t<21)s=[2,4,'B4','15 pcs'];
+ else if(t>=25.6&&t<27.4)s=[3,Math.min(5,1+Math.floor((t-25.6)/.32)),'',''];
+ else if(t>=27.4&&t<28.8)s=[2,2,'B2',b2?'10':'10 pcs'];else if(t>=28.8&&t<29.6)s=[2,4,'B4',b4?'15':'15 pcs'];
+ else if(t>=33.36)s=[1,2,'A2','Kardus besar'];
+ if(!s[2]){s[2]='C'+s[1];s[3]=sat[s[1]-1]}
+ g+=`<div id="sel" style="left:${X[s[0]]-3}px;top:${s[1]*H-3}px;width:${W[s[0]]+4}px;height:${H+4}px"></div>`;
+ if(t>=35.2&&t<36.2)g+=`<div style="position:absolute;left:80px;top:${H}px;width:900px;height:${5*H}px;border:5px dashed #107C41"></div>`;
+ if(t>=21.3&&t<25.4)for(const r of[2,4])g+=`<div class="tag" style="left:740px;top:${r*H+10}px;opacity:${inn(t,21.3)}">${t<23?'TEKS':'TIDAK DIJUMLAH'}</div>`;
+ $('#grid').innerHTML=g;$('#fx b').textContent=s[2];$('#fx span').textContent=s[3];
+ const o=t>=14.24&&t<17?1:t>=30.4&&t<32.5?2:0;
+ $('#badge').textContent=o==2?'✓ Benar':'Harusnya 80';$('#badge').style.background=o==2?'#0B5A2F':'#C62828';
+ show('#badge',o?1:0,0,o?.7+.3*inn(t,o==2?30.4:14.24):1);
+ $('#keys').innerHTML=t<35.8?'<span class="k">Ctrl</span><span class="k">T</span>':'<span class="k">Enter</span>';
+ show('#keys',t>=34.6&&t<36.7?1:0,t<35.8?30*(1-inn(t,34.6)):0);
+ show('#dlg',t>=35.2&&t<36.2?1:0);
+ let cd='',a=0;
+ if(t<0){}else if(t>=4.8&&t<9.8){a=4.8;cd='Halo, saya admin gudang<small>Berbagi Excel dari pekerjaan sehari-hari</small>'}
+ else if(t>=39.7&&t<42.35){a=39.7;cd='1 kolom =<br>1 jenis data'}
+ else if(t>=42.35&&t<46.2){a=42.35;cd='Template Excel Gudang<small>Sedang disiapkan. Nanti ada di link bio.</small>'}
+ else if(t>=46.2){a=46.2;cd='Follow untuk Episode 2<small>Belajar Excel dari nol, langkah demi langkah</small>'}
+ $('#card').innerHTML=`<div>${cd}</div>`;show('#card',cd?1:0,cd?40*(1-inn(t,a,.35)):0);
+ const c=caps.filter(c=>t>=c[0]).pop();$('#cap').textContent=c[1];show('#cap',1,18*(1-inn(t,c[0],.18)));
+ const sp=t<48.7?1+.025*Math.abs(Math.sin(t*9)):1;$('#av').style.transform=`scale(${sp})`;
+}
+render(0)</script></body></html>
