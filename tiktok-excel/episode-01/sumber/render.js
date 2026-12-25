@@ -2,7 +2,7 @@
 // node render.js 2 9  -> gambar cek pada detik tertentu
 const {chromium}=require('playwright'),{spawn}=require('child_process'),path=require('path'),fs=require('fs'),os=require('os');
 const run=(a,stdin)=>{const f=spawn('ffmpeg',['-y','-loglevel','error',...a],{stdio:[stdin?'pipe':'ignore','inherit','inherit']});f.done=new Promise((r,j)=>f.on('close',c=>c?j(Error('ffmpeg '+c)):r()));return f};
-(async()=>{const b=await chromium.launch(),open=async()=>{const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+path.join(__dirname,'adegan.html'));await p.evaluate(()=>document.fonts.ready);return p};
+(async()=>{const b=await chromium.launch(),open=async()=>{const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto(require('url').pathToFileURL(path.join(__dirname,'adegan.html')).href);await p.evaluate(()=>document.fonts.ready);return p};
 const ts=process.argv.slice(2),p0=await open();
 if(ts.length){for(const t of ts){await p0.evaluate(t=>render(t),+t);await p0.screenshot({path:`${process.env.OUT||'.'}/e1-${t}.png`})}return b.close()}
 const fps=30,D=await p0.evaluate(()=>TOTAL),N=Math.ceil(D*fps),K=Math.min(4,os.cpus().length),tmp=fs.mkdtempSync(path.join(os.tmpdir(),'ep1-'));
