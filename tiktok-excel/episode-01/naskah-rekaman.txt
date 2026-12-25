@@ -1,0 +1,21 @@
+Baru pertama buka Excel dan bingung lihat tombolnya?
+Halo, saya Arip, kita kasih tahu excel.
+Ini workbook, file Excel kamu.
+Di dalamnya ada sheet, yaitu lembar kerjanya.
+Huruf di atas ini kolom.
+Angka di samping ini baris.
+Pertemuannya disebut sel. Kolom B, baris 3, berarti sel B3.
+Name Box menunjukkan alamat sel.
+Formula Bar menunjukkan isi dan rumusnya.
+Deretan tombol di atas namanya Ribbon, dibagi per tab.
+Home untuk merapikan tampilan data.
+Insert untuk menambah tabel dan grafik.
+Page Layout untuk mengatur hasil cetak.
+Formulas untuk mencari rumus.
+Data untuk mengurutkan dan menyaring.
+Review untuk komentar dan proteksi.
+View untuk mengatur tampilan layar.
+Tidak perlu hafal semua. Mulai dari tab Home dulu.
+Sekarang coba. Klik sel A1, ketik nama kamu, lalu tekan Enter.
+Selesai! Kamu sudah mulai pakai Excel.
+Follow untuk Episode 2: tombol penting di tab Home.
